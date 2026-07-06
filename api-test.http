@@ -1,0 +1,23 @@
+### Test 1: assignedTo hợp lệ (user id=1 tồn tại) -> mong đợi 201
+POST http://127.0.0.1:8080/tasks
+Content-Type: application/json
+
+{
+  "id": 11,
+  "title": "Task test hợp lệ",
+  "description": "Test assignedTo tồn tại",
+  "priority": "medium",
+  "assignedTo": 1
+}
+
+### Test 2: assignedTo không tồn tại (user id=999) -> mong đợi 400
+POST http://127.0.0.1:8080/tasks
+Content-Type: application/json
+
+{
+  "id": 12,
+  "title": "Task test không hợp lệ",
+  "description": "Test assignedTo không tồn tại",
+  "priority": "high",
+  "assignedTo": 999
+}
